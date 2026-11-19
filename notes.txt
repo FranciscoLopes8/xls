@@ -1,0 +1,8 @@
+xls - xico's list directory contents 
+
+
+Features to implement
+
+	ls -a 
+	ls -l
+
