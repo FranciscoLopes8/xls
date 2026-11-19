@@ -3,6 +3,6 @@ xls - xico's list directory contents
 
 Features to implement
 
-	ls -a 
-	ls -l
+	ls -a   list all entries, even with .
+	ls -l   list entries using a long format
 
