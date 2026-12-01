@@ -53,11 +53,14 @@ int main(int agrc, char **argv){
 		}
 	}
 
+
 	for ( int i = 0; i < counter; i++)
 	{
-		printf(" %s ", file_names[i]);	
+		if (file_names[i][0] == '.') continue;
+		printf("%s  ", file_names[i]);	
 	}
-	
+	printf("\n");
+
 	closedir(dir_stream);
 	return 0;
 
