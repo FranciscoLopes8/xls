@@ -9,11 +9,19 @@
 #include <string.h>
 #include <locale.h>
 
-int main(int agrc, char **argv){
+int main(int argc, char *argv[]){
 
 	setlocale(LC_ALL, "");
 
 	DIR *dir_stream = opendir(".");
+
+
+	bool show_hidden = false;
+
+	for ( int i = 0; i < argc; i++)
+	{
+		if (argc > 1 && strcmp(argv[i], "-a") == 0 ) show_hidden = true;
+	}
 
 	if (dir_stream == NULL)
 	{
@@ -30,7 +38,7 @@ int main(int agrc, char **argv){
 	{
 		if (strcmp(entry->d_name, ".") == 0 || strcmp(entry->d_name, "..") == 0)
 		{
-			continue;
+			if (show_hidden == false) continue;
 		}
 		snprintf(file_names[counter], sizeof file_names[counter], "%s", entry->d_name);
 		counter++;
@@ -56,7 +64,10 @@ int main(int agrc, char **argv){
 
 	for ( int i = 0; i < counter; i++)
 	{
-		if (file_names[i][0] == '.') continue;
+		if (file_names[i][0] == '.') 
+		{
+			if (show_hidden == false) continue;
+		}
 		printf("%s  ", file_names[i]);	
 	}
 	printf("\n");
