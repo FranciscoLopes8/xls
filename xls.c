@@ -81,7 +81,7 @@ int main(int argc, char *argv[]){
 		}
 	}
 
-	if (show_long = false)
+	if (show_long == false)
 	{
 		for ( int i = 0; i < counter; i++)
 		{
@@ -94,7 +94,7 @@ int main(int argc, char *argv[]){
 		printf("\n");
 	}
 
-closedir(dir_stream);
+	closedir(dir_stream);
 	return 0;
 
 }
