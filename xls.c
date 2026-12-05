@@ -45,11 +45,9 @@ int main(int argc, char *argv[]){
 
 	while ((entry = readdir(dir_stream)) != NULL )
 	{
-		if (strcmp(entry->d_name, ".") == 0 || strcmp(entry->d_name, "..") == 0)
-		{
-			if (show_hidden == false) continue;
-		}
 		snprintf(file_names[counter], sizeof file_names[counter], "%s", entry->d_name);
+		if (lstat(file_names[counter], &info) == -1) continue;
+		total += info.st_blocks;
 		counter++;
 	}
 
@@ -67,8 +65,6 @@ int main(int argc, char *argv[]){
 				strcpy(file_names[j + 1], temp);
 			}
 		}
-		if (lstat(file_names[i], &info) == -1) continue;
-		total += info.st_blocks;
 	}
 	
 	for ( int i = 0; i < argc; i++)
@@ -76,6 +72,12 @@ int main(int argc, char *argv[]){
 		if (argc > 1 && strcmp(argv[i], "-a") == 0 ) show_hidden = true; 
 		if (argc > 1 && strcmp(argv[i], "-l") == 0 ) 
 		{
+			show_long = true;
+			long_format(file_names, counter, &info);
+		}
+		if (argc > 1 && (strcmp(argv[i], "-la") == 0 || strcmp(argv[i], "-al") == 0) )
+		{
+			show_hidden = true; 
 			show_long = true;
 			long_format(file_names, counter, &info);
 		}
@@ -199,13 +201,13 @@ void long_format(char file_names[][256], int counter, struct stat *info)
 		}
 
 		printf("%s  ", perms);
-		printf("%lu ", (unsigned long)info->st_nlink);
+		printf("%2lu ", (unsigned long)info->st_nlink);
 		printf("%s ", pwd->pw_name);
 		printf("%s ", grp->gr_name);
-		printf("%d ", (intmax_t) info->st_size);
+		printf("%5d ", (intmax_t) info->st_size);
 		printf("%s ", month);
-		printf("%d ", time->tm_mday);
-		printf("%d:%d ", time->tm_hour, time->tm_min);
+		printf("%2d ", time->tm_mday);
+		printf("%02d:%02d ", time->tm_hour, time->tm_min);
 		printf("%s" , file[i]);
 		printf("\n");
 	}
